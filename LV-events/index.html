@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050B2D">
+  <title>EventHub – Discover, Book &amp; Attend Events | McOwino</title>
+  <meta name="description" content="EventHub helps you discover amazing events, book tickets and attend with ease. Conferences, concerts, workshops and more.">
+  <meta name="keywords" content="events, event booking, ticket booking, conferences, concerts, workshops, activities, EventHub">
+  <meta name="author" content="McOwino">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.eventhub.co.ke/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EventHub – Discover, Book &amp; Attend Events">
+  <meta property="og:description" content="Discover amazing events, book tickets and attend with ease.">
+  <meta property="og:url" content="https://www.eventhub.co.ke/">
+  <meta property="og:site_name" content="EventHub by McOwino">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EventHub – Discover, Book &amp; Attend Events">
+  <meta name="twitter:description" content="Discover amazing events, book tickets and attend with ease.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237557e8'/%3E%3Cpath d='M68 28H43a22 22 0 1 0 0 44h25V58H43a8 8 0 1 1 0-16h25z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./index.html"><span class="brand-mark">E</span><span>EventHub <small>by McOwino</small></span></a>
+  <nav><a href="#events">Explore events</a><a href="#how">How it works</a><button class="btn btn-outline" id="myTicketsBtn">My tickets</button></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">YOUR NEXT EXPERIENCE STARTS HERE</span>
+      <h1>Moments worth<br><em>showing up for.</em></h1>
+      <p>Discover events, secure your tickets and make memories. Simple booking, secure payments and instant digital tickets.</p>
+      <a class="btn btn-primary" href="#events">Explore events <span>→</span></a>
+      <div class="trust"><span>✓ Secure checkout</span><span>✓ QR e-tickets</span><span>✓ Easy entry</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+      <div class="ticket-visual"><div class="ticket-top"><span>EVENTHUB LIVE</span><span class="live-dot">●</span></div><div class="ticket-title">Make it<br><b>memorable.</b></div><div class="ticket-line"></div><div class="ticket-bottom"><span>ONE NIGHT. BIG ENERGY.</span><b>EH / 001</b></div></div>
+      <div class="float-tag">✦ Discover something new</div>
+    </div>
+  </section>
+  <section class="section" id="events">
+    <div class="section-head"><div><span class="eyebrow">WHAT'S HAPPENING</span><h2>Find your next event</h2></div><span class="muted" id="eventCount">Loading events…</span></div>
+    <div class="filters"><input id="searchInput" placeholder="Search events, venues or categories"><select id="categoryFilter"><option value="">All categories</option><option>Music</option><option>Conference</option><option>Business</option><option>Sports</option><option>Festival</option><option>Other</option></select></div>
+    <div class="event-grid" id="eventGrid"><div class="empty-state">Loading events…</div></div>
+  </section>
+  <section class="how section" id="how"><span class="eyebrow">A BETTER WAY TO BOOK</span><h2>From discovery to entry.</h2><div class="steps"><article><b>01</b><h3>Choose your event</h3><p>Explore event details, dates, venues and ticket options.</p></article><article><b>02</b><h3>Pay securely</h3><p>Checkout using M-Pesa or a supported bank card.</p></article><article><b>03</b><h3>Show your QR ticket</h3><p>Receive your digital ticket by email and scan it at the gate.</p></article></div></section>
+</main>
+<footer><a class="brand" href="./index.html"><span class="brand-mark">E</span><span>EventHub <small>by McOwino</small></span></a><span>© <span id="year"></span> EventHub. All rights reserved.</span><span>Create. Sell. Scan. Experience.</span></footer>
+
+<div class="modal" id="eventModal"><div class="modal-card"><button class="modal-close" data-close>×</button><div id="eventModalBody"></div></div></div>
+<div class="modal" id="ticketsModal"><div class="modal-card"><button class="modal-close" data-close>×</button><span class="eyebrow">YOUR DIGITAL TICKETS</span><h2>Find your booking</h2><p class="muted">Enter the booking reference and email used during checkout.</p><form id="lookupForm" class="stack"><input name="bookingRef" placeholder="Booking reference" required><input name="email" type="email" placeholder="Email address" required><button class="btn btn-primary">Find tickets</button></form><div id="lookupResult"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="./config.js"></script><script src="./api.js"></script><script src="./app.js"></script>
+</body></html>
