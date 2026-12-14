@@ -1,0 +1,4 @@
+EventHub by McOwino
+Version: 1.1.0
+Architecture: GitHub Pages + Google Apps Script + Google Sheets + IntaSend
+No Cloudflare Worker. No Vercel.
