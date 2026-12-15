@@ -76,7 +76,19 @@ $("#startCamera").onclick = async () => {
     const devices = await reader.listVideoInputDevices();
     
     if (!devices.length) throw new Error("No camera was found on this device.");
-    await reader.decodeFromVideoDevice(devices[0].deviceId, $("#video"), (result) => {
+   
+    //await reader.decodeFromVideoDevice(devices[0].deviceId, $("#video"), (result) => {
+     //Replacement of the above
+    await reader.decodeFromConstraints(
+  {
+    video: {
+      facingMode: { ideal: "environment" }
+    }
+  },
+  $("#video"),
+  (result) => {
+//End ofReplacement
+    
       if (result && !scanBusy) {
         reader.reset();
         button.disabled = false;
