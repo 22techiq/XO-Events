@@ -74,6 +74,7 @@ $("#startCamera").onclick = async () => {
     //Line replaced
     //const devices = await ZXing.BrowserCodeReader.listVideoInputDevices();
     const devices = await reader.listVideoInputDevices();
+    
     if (!devices.length) throw new Error("No camera was found on this device.");
     await reader.decodeFromVideoDevice(devices[0].deviceId, $("#video"), (result) => {
       if (result && !scanBusy) {
