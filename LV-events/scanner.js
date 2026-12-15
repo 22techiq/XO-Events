@@ -71,7 +71,9 @@ $("#startCamera").onclick = async () => {
     if (!window.ZXing) throw new Error("The camera scanner library could not be loaded. Use manual QR entry instead.");
     if (reader) reader.reset();
     reader = new ZXing.BrowserMultiFormatReader();
-    const devices = await ZXing.BrowserCodeReader.listVideoInputDevices();
+    //Line replaced
+    //const devices = await ZXing.BrowserCodeReader.listVideoInputDevices();
+    const devices = await reader.listVideoInputDevices();
     if (!devices.length) throw new Error("No camera was found on this device.");
     await reader.decodeFromVideoDevice(devices[0].deviceId, $("#video"), (result) => {
       if (result && !scanBusy) {
